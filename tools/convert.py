@@ -74,6 +74,14 @@ HP2 = Game(
 )
 GAMES = (HP1, HP2)
 
+# Years 5-7: postacie są zapisane jako numery z listy postaci. Najpierw pole bitowe (zebrany
+# żeton albo odblokowana), potem po bajcie na postać (odblokowana). Lista w Steam ma jedną
+# pozycję więcej, więc postacie od numeru 273 mają w Steam numer o 1 większy.
+HP2_CHARACTERS = 0x377C       # offset Steam
+HP2_CHARACTER_BITS = 0x74     # rozmiar pola bitowego
+HP2_GOG_CHARACTERS = 754
+HP2_FIRST_SHIFTED = 273
+
 GOG_RECORD = struct.Struct("<32s4I")     # nazwa, rozmiar z nagłówkiem, rozmiar danych, flaga, wskaźnik
 STEAM_RECORD = struct.Struct("<32s4IQ")  # to samo + wyrównanie i wskaźnik 64-bit
 META_ENTRY = struct.Struct("<fI6HI")     # procent, licznik, data i czas, mikrosekundy
@@ -142,11 +150,33 @@ def hp2_options(src):
     return bytes(new)
 
 
+def read_characters(body):
+    """Numery postaci z pola bitowego i z tablicy bajtów (układ Steam)."""
+    bits = body[HP2_CHARACTERS:HP2_CHARACTERS + HP2_CHARACTER_BITS]
+    owned = body[HP2_CHARACTERS + HP2_CHARACTER_BITS:][:900]
+    return ({i for i in range(900) if bits[i >> 3] >> (i & 7) & 1}, {i: v for i, v in enumerate(owned) if v})
+
+
+def renumber_characters(out):
+    """Zamienia w miejscu numery postaci GOG na numery Steam."""
+    bits, owned = read_characters(out)
+    if max(bits | owned.keys(), default=0) >= HP2_GOG_CHARACTERS:
+        raise ConvertError("zapis GOG: nieznany numer postaci")
+    out[HP2_CHARACTERS:HP2_CHARACTERS + HP2_CHARACTER_BITS + 900] = bytes(HP2_CHARACTER_BITS + 900)
+    for i in bits:
+        i += i >= HP2_FIRST_SHIFTED
+        out[HP2_CHARACTERS + (i >> 3)] |= 1 << (i & 7)
+    for i, value in owned.items():
+        out[HP2_CHARACTERS + HP2_CHARACTER_BITS + i + (i >= HP2_FIRST_SHIFTED)] = value
+
+
 def convert(game, gog_payload, template_payload=None):
     percent, src = split(game, gog_payload, "gog")
     out = bytearray(game.steam_struct)
     for gog, steam, size in game.copy:
         out[steam:steam + size] = src[gog:gog + size]
+    if game is HP2:
+        renumber_characters(out)
     if template_payload is not None:
         _, template = split(game, template_payload, "steam")
         if src[:4] != template[:4]:

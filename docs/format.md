@@ -97,6 +97,12 @@ Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawd
 - Druga sekcja: u32 0, u32 wersja 1, u32 liczba wpisów, wpisy (hash nazwy, u32 rozmiar, dane), znacznik 0x075BCD15. Hash nazwy: FNV-1, start 0x811C9DC5, wielkie litery.
   - GOG zapisuje `PlayerActivateManager` (0x34 B) i `LastLevelAndDoor` (0x88 B). Steam czyta oba w tym samym układzie (0x140066690).
   - Steam dopisuje jeszcze `Achievements`. Czyta tyle wpisów, ile podano, więc brak tego wpisu nie przeszkadza w odczycie.
+- Postacie (Steam S+0x377C, GOG S+0x3774): pole bitowe 0x74 B (zebrany żeton albo odblokowana), potem 900 bajtów (odblokowana). Indeks to numer z listy postaci.
+  - **Numeracja różni się między grami.** GOG ma 754 postacie, Steam 755. Od numeru 273 numer Steam = numer GOG + 1.
+  - Źródło: lista postaci w `GAME.DAT` i tablica kolekcji w pamięci gry ze Steama. Numer i cena zgadzają się dla 201 z 203 sprawdzonych postaci przy przesunięciu +1 (przy innych najwyżej 30). W zapisie GOG wszystkie 13 żetonów wskazuje wtedy postacie do kupienia.
+  - Dodatkowa pozycja leży między 196 a 273, gdzie nie ma postaci do odblokowania. Hagrid (115), Kieł (123) i Hagrid weselny (181) mają w obu grach ten sam numer.
+  - Gra przy wczytaniu odblokowuje postacie bez ceny i bez warunku (0x1403580D0). W Steam należy do nich 10 postaci z DLC: 314, 315, 407, 427, 453, 513, 538, 670, 680, 750.
+- Obszary gry mają tę samą kolejność w obu grach: rekordy 20 B od S+0x13D0 pasują do listy obszarów z pamięci gry ze Steama.
 - Opcje: bajty 0-9 i float pod +0xC są wspólne, dword GOG +0x10 to Steam +0x14. Wartości domyślne Steam (0x140364D40): bajty 0 i 1 = 1, bity 4 i 5 bajtu 2 = 1, dword +0x18 = 0.
 - Pliki: `HP2Slot%d` i `LHP2MetaData` w `%APPDATA%\LegoHarry5-7`.
 
@@ -105,9 +111,14 @@ Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawd
 ## Test w grze, 16.12.2026
 - Fakt: lista zapisów pokazała Miejsce 1 z postępem 7,6%, a gra je wczytała (potwierdził użytkownik). W pamięci gry: 506 760 monet, 24 złote klocki, 30 poziomów, brak flagi błędu.
 - Fakt: o 19:11:16 gra sama zapisała slot (kopia: `saves/steam-HP2Slot0-after-game-save-1911`). CRC32 i oba hashe poprawne, 30 poziomów zachowanych z tymi samymi rozmiarami, opcje bez zmian. Zmieniła się treść rekordów `5Hogwarts` (2 B) i `Grounds_TECH` (80 B), a gra dopisała pusty wpis `Achievements`.
-- Fakt: postęp wzrósł z 53 do 57. W obszarze 0x377C-0x3B73 przybyło 14 pozycji (bit w tablicy od 0x37A3 i bajt w tablicy od 0x392A), żadna nie zniknęła.
-- Hipoteza: te 14 pozycji to zawartość, którą Collection odblokowuje sama, albo efekt gry po wczytaniu.
+- Fakt: ten pierwszy test użył konwersji **bez zmiany numerów postaci**, czyli błędnej: żetony wskazywały sąsiednie postacie. Gra odblokowała 14 pozycji: 10 postaci z DLC oraz ponownie Hermionę, Rona, Custom 06 i Custom 10.
+- Fakt: postęp wzrósł wtedy z 53 do 57. Po poprawce nie rośnie, więc były to 4 ponowne odblokowania.
+- Fakt: poprawiona konwersja (Miejsce 2) wczytana i zapisana przez grę o 19:33:15 (kopia: `saves/steam-HP2Slot1-after-game-save-1933`). Postęp 53, monety i klocki bez zmian, żadna postać ani żeton nie zniknęły, doszło dokładnie 10 postaci z DLC.
+- Niesprawdzone: własne postacie złożone z części (zapis testowy ich nie ma, a części mogą być zapisane jako numery postaci).
 - Niesprawdzone: wejście do każdego z 30 poziomów.
+
+## Numery postaci w Years 1-4
+Fakt: przesunięcia nie widać. Wszystkie 21 postaci odblokowanych w zapisie Steam jest też odblokowanych w zapisie GOG pod tymi samymi numerami, a gra po wczytaniu konwersji nie zmieniła żadnej pozycji.
 
 ---
 

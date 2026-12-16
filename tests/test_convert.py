@@ -158,6 +158,38 @@ class Years57Test(unittest.TestCase):
                 self.assertEqual(meta[:4], data[4:8])
                 self.assertEqual(meta[4:8], bytes(4))
 
+    def test_characters_are_renumbered(self):
+        gog = c.split(c.HP2, self.gog, "gog")[1]
+        bits, owned = c.read_characters(bytes(8) + gog)  # to samo pole, w GOG o 8 B wcześniej
+        new_bits, new_owned = c.read_characters(c.split(c.HP2, self.out, "steam")[1])
+        shift = lambda ids: {i + (i >= 273) for i in ids}  # noqa: E731
+        self.assertEqual(new_bits, shift(bits))
+        self.assertEqual(set(new_owned), shift(owned))
+        # Harry, Hermiona, Ron i 10 własnych postaci: numery z listy w pamięci gry ze Steama.
+        self.assertLessEqual({328, 329, 624, 403, *range(365, 374)}, set(new_owned))
+
+    def test_steam_game_unlocks_only_dlc_characters(self):
+        # Te zapisy powstały z konwersji bez zmiany numerów, stąd ponowne odblokowanie 4 darmowych postaci.
+        ours = set(c.read_characters(c.split(c.HP2, self.out, "steam")[1])[1])
+        dlc = {314, 315, 407, 427, 453, 513, 538, 670, 680, 750}
+        for path in SAVES.glob("steam-HP2Slot0-after-game-save-191*"):
+            owned = set(c.read_characters(c.split(c.HP2, payload(path), "steam")[1])[1])
+            stale = {327, 364, 402, 623}  # stare numery Harry'ego, Custom 01, Custom 06 i Rona
+            self.assertEqual(owned - ours, dlc | stale)
+            self.assertLessEqual(ours, owned)
+
+    def test_game_keeps_corrected_save_and_adds_only_dlc(self):
+        path = SAVES / "steam-HP2Slot1-after-game-save-1933"
+        if not path.exists():
+            self.skipTest("brak zapisu po poprawce")
+        percent, body = c.split(c.HP2, payload(path), "steam")
+        bits, owned = c.read_characters(body)
+        our_bits, our_owned = c.read_characters(c.split(c.HP2, self.out, "steam")[1])
+        dlc = {314, 315, 407, 427, 453, 513, 538, 670, 680, 750}
+        self.assertEqual(percent, self.gog[4:8])
+        self.assertEqual(bits, our_bits | dlc)
+        self.assertEqual(set(owned), set(our_owned) | dlc)
+
     def test_cli_works_without_template(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
             c.main([str(SAVES / "gog-hp2.sav"), "--slot", "0", "--out", tmp])

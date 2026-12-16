@@ -5,7 +5,7 @@ Konwersja zapisów z LEGO Harry Potter: Years 1-4 i Years 5-7 (GOG) do LEGO Harr
 | Gra | Stan |
 |---|---|
 | Years 1-4 | działa: gra ze Steama wczytała skonwertowany zapis (31,5%, 1 535 470 monet) 16.12.2026 |
-| Years 5-7 | działa: gra ze Steama wczytała skonwertowany zapis (7,6%, 506 760 monet) 16.12.2026 |
+| Years 5-7 | działa: gra wczytała i zapisała skonwertowany zapis (7,6%, 506 760 monet) 16.12.2026; własne postacie złożone z części niesprawdzone |
 
 Tylko w kierunku GOG -> Steam. Inne gry LEGO nie są obsługiwane.
 
