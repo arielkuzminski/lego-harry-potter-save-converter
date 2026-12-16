@@ -1,0 +1,224 @@
+numer;nazwa;cena;polska;angielska
+115;hagrid;500000;Hagrid;Hagrid
+123;fang;10000;Kieł;Fang
+181;HagridWedding;500000;Hagrid (wesele);Hagrid (wedding)
+274;flitwick;200000;Profesor Flitwick;Professor Flitwick
+277;madammalkins;30000;Madame Malkin;Madam Malkin
+279;DOBBY;750000;Zgredek;Dobby
+281;Kreacher;100000;Stworek;Kreacher
+282;TomRiddle_Child;2000000;Tom Riddle (dziecko);Tom Riddle (child)
+283;Bogrod;100000;Bogrod;Bogrod
+285;MundungusFletcher;80000;Mundungus Fletcher;Mundungus Fletcher
+287;GRIPHOOK2;150000;Gryfek;Griphook
+293;mcgonagall;80000;Profesor McGonagall;Professor McGonagall
+294;irmapince;20000;Irma Pince;Irma Pince
+295;pomonasprout;250000;Profesor Sprout;Professor Sprout
+297;madampomfrey;10000;Madame Pomfrey;Madam Pomfrey
+298;professortrelawney;200000;Profesor Trelawney;Professor Trelawney
+300;madamrosmerta;50000;Madame Rosmerta;Madam Rosmerta
+301;fatfriar;50000;Gruby Mnich;Fat Friar
+302;greylady;50000;Szara Dama;Grey Lady
+304;FATLADY;30000;Gruba Dama;Fat Lady
+307;HERMIONEBALLGOWN;25000;Hermiona (suknia balowa);Hermione (ball gown)
+309;BellatrixLestrange;3750000;Bellatriks Lestrange;Bellatrix Lestrange
+310;EmmelineVance;30000;Emmelina Vance;Emmeline Vance
+311;NarcissaMalfoy;70000;Narcyza Malfoy;Narcissa Malfoy
+312;McgonagallPyjamasLegilimency;80000;Profesor McGonagall (piżama);Professor McGonagall (pyjamas)
+314;RowenaRavenclaw;0;Rowena Ravenclaw;Rowena Ravenclaw
+315;HelgaHufflepuff;0;Helga Hufflepuff;Helga Hufflepuff
+316;MaryCattermole;10000;Mary Cattermole;Mary Cattermole
+319;McGonagallBlackRobes;80000;Profesor McGonagall (czarna szata);Professor McGonagall (black robes)
+320;HermioneBellatrixCostumeOnly;85000;Hermiona (przebrana za Bellatriks);Hermione (disguised as Bellatrix)
+322;ProfessorGrubblyPlank;20000;Profesor Grubbly-Plank;Professor Grubbly-Plank
+323;BellatrixAzkaban;3750000;Bellatriks (Azkaban);Bellatrix (Azkaban)
+325;deatheater;250000;Śmierciożerca;Death Eater
+326;dudleygreytop;120000;Dudley (szara bluza);Dudley (grey top)
+327;dumbledore;1000000;Albus Dumbledore;Albus Dumbledore
+328;harry;0;Harry Potter;Harry Potter
+329;hermione;0;Hermiona Granger;Hermione Granger
+330;filch;20000;Argus Filch;Argus Filch
+334;madamhooch;30000;Madame Hooch;Madam Hooch
+335;crabbe;60000;Vincent Crabbe;Vincent Crabbe
+336;goyle;30000;Gregory Goyle;Gregory Goyle
+345;ginnyweasley;100000;Ginny Weasley;Ginny Weasley
+346;arthurweasley;20000;Artur Weasley;Arthur Weasley
+347;katiebell;70000;Katie Bell;Katie Bell
+348;lilypotter;200000;Lily Potter;Lily Potter
+350;bloodybaron;50000;Krwawy Baron;Bloody Baron
+351;corneliusfudge;200000;Korneliusz Knot;Cornelius Fudge
+352;justinfinchfletchley;20000;Justyn Finch-Fletchley;Justin Finch-Fletchley
+354;CHOCHANG;75000;Cho Chang;Cho Chang
+355;DEANTHOMAS;50000;Dean Thomas;Dean Thomas
+360;DRACOSLYTHERIN;1000000;Draco Malfoy (Slytherin);Draco Malfoy (Slytherin)
+363;LUCIUS;250000;Lucjusz Malfoy;Lucius Malfoy
+364;DRACOMALFOY;1000000;Draco Malfoy;Draco Malfoy
+365;CUSTOM_01;0;Własna postać 1;Custom character 1
+366;CUSTOM_02;0;Własna postać 2;Custom character 2
+367;CUSTOM_03;0;Własna postać 3;Custom character 3
+368;CUSTOM_04;0;Własna postać 4;Custom character 4
+369;CUSTOM_05;0;Własna postać 5;Custom character 5
+370;CUSTOM_07;0;Własna postać 7;Custom character 7
+371;CUSTOM_08;0;Własna postać 8;Custom character 8
+372;CUSTOM_09;0;Własna postać 9;Custom character 9
+373;CUSTOM_10;0;Własna postać 10;Custom character 10
+379;HARRYPYJAMAS;135000;Harry (piżama);Harry (pyjamas)
+384;MYRTLESWIM;200000;Jęcząca Marta (pływająca);Moaning Myrtle (swimming)
+397;jamespotterGhost;200000;James Potter (duch);James Potter (ghost)
+401;madeyemoody;10000;Szalonooki Moody;Mad-Eye Moody
+402;HannahAbbot;10000;Hanna Abbott;Hannah Abbott
+403;CUSTOM_06;0;Własna postać 6;Custom character 6
+407;LunaLovegood_LionHead;0;Luna (lwia czapka);Luna (lion hat)
+408;KingsleyShacklebolt;20000;Kingsley Shacklebolt;Kingsley Shacklebolt
+409;Aberforth;20000;Aberforth Dumbledore;Aberforth Dumbledore
+410;AlbertRuncorn;20000;Albert Runcorn;Albert Runcorn
+411;AlectoCarrow;20000;Alecto Carrow;Alecto Carrow
+412;AmycusCarrow;20000;Amycus Carrow;Amycus Carrow
+413;AnthonyGoldstein;20000;Anthony Goldstein;Anthony Goldstein
+414;BathildaBagshot_Nagini;200000;Bathilda Bagshot (Nagini);Bathilda Bagshot (Nagini)
+415;BlaiseZabini;80000;Blaise Zabini;Blaise Zabini
+416;CharityBurbage;20000;Charity Burbage;Charity Burbage
+417;CharlieWeasley;30000;Charlie Weasley;Charlie Weasley
+418;CormacMcLaggen;55000;Cormac McLaggen;Cormac McLaggen
+419;DedalusDiggle;20000;Dedalus Diggle;Dedalus Diggle
+420;DirkCresswell;10000;Dirk Cresswell;Dirk Cresswell
+421;Dolohov;200000;Dołohow;Dolohov
+422;DragomirDespard;40000;Dragomir Despard;Dragomir Despard
+423;ElphiasDoge;10000;Elfias Doge;Elphias Doge
+424;FenrirGreyback;1000000;Fenrir Greyback;Fenrir Greyback
+425;Grindelwald_Young;200000;Grindelwald (młody);Grindelwald (young)
+426;Grindelwald_Old;200000;Grindelwald (stary);Grindelwald (old)
+427;GodricGryffindor;0;Godryk Gryffindor;Godric Gryffindor
+428;Gregorovitch;750000;Gregorowicz;Gregorovitch
+430;HestiaJones;20000;Hestia Jones;Hestia Jones
+431;HoraceSlughorn;10000;Horacy Slughorn;Horace Slughorn
+432;JamesPotter_Young;200000;James Potter (młody);James Potter (young)
+433;LavenderBrown;10000;Lavender Brown;Lavender Brown
+435;MafaldaHopkirk;60000;Mafalda Hopkirk;Mafalda Hopkirk
+436;MarcusBelby;90000;Marcus Belby;Marcus Belby
+443;LunaPurpleCoat;50000;Luna (fioletowy płaszcz);Luna (purple coat)
+444;HermioneGreyCoat;62500;Hermiona (szary płaszcz);Hermione (grey coat)
+445;HarryGodricsHollow;25000;Harry (Dolina Godryka);Harry (Godric's Hollow)
+446;DoloresUmbridge;125000;Dolores Umbridge;Dolores Umbridge
+447;FredWeasleySuit;60000;Fred Weasley (garnitur);Fred Weasley (suit)
+448;GeorgeWeasleySuit;60000;George Weasley (garnitur);George Weasley (suit)
+449;MollyWeasleyApron;750000;Molly Weasley (fartuch);Molly Weasley (apron)
+450;CRABBEJUMPER;60000;Vincent Crabbe (sweter);Vincent Crabbe (jumper)
+451;DRACOBLACKSWEATER;1000000;Draco Malfoy (czarny sweter);Draco Malfoy (black sweater)
+453;GilderoyLockhart_Straightjacket;0;Gilderoy Lockhart (kaftan);Gilderoy Lockhart (straitjacket)
+457;GOYLEJUMPER;30000;Gregory Goyle (sweter);Gregory Goyle (jumper)
+467;MILKMAN;80000;Mleczarz;Milkman
+470;HestiaCarrow;20000;Hestia Carrow;Hestia Carrow
+472;HERMIONEMAFALDAHOPKIRK;125000;Hermiona (przebrana za Mafaldę);Hermione (disguised as Mafalda)
+473;MinistryGuard;70000;Strażnik Ministerstwa;Ministry Guard
+474;HarryWinterHogs;85000;Harry (strój zimowy);Harry (winter clothes)
+476;ArthurWeasleyTornSuit;20000;Artur Weasley (podarty garnitur);Arthur Weasley (torn suit)
+477;FredWeasleyWinterHogs;60000;Fred Weasley (strój zimowy);Fred Weasley (winter clothes)
+478;ChoChangWinterHogs;75000;Cho Chang (strój zimowy);Cho Chang (winter clothes)
+479;GeorgeWeasleyWinterHogs;60000;George Weasley (strój zimowy);George Weasley (winter clothes)
+480;HermioneWinterHogsScarf;125000;Hermiona (zimowy szalik);Hermione (winter scarf)
+484;LunaBlueJumper;50000;Luna (niebieski sweter);Luna (blue jumper)
+485;FredWeasleyOWLS;60000;Fred Weasley (SUM-y);Fred Weasley (OWLs)
+487;FredWeasleyPyjamasLegilimency;60000;Fred Weasley (piżama);Fred Weasley (pyjamas)
+488;GeorgeWeasleyOWLS;60000;George Weasley (SUM-y);George Weasley (OWLs)
+489;GeorgeWeasleyPyjamasLegilimency;60000;George Weasley (piżama);George Weasley (pyjamas)
+491;HermioneStripedJumper;125000;Hermiona (sweter w paski);Hermione (striped jumper)
+493;CorneliusWizengamot;200000;Korneliusz Knot (Wizengamot);Cornelius Fudge (Wizengamot)
+494;dudley;80000;Dudley Dursley;Dudley Dursley
+495;DUDLEYGANG3;10000;Kolega Dudleya;Dudley's Gang Member
+500;HARRYALBERTRUNCORN;30000;Harry (przebrany za Runcorna);Harry (disguised as Runcorn)
+501;HarryBrownJacket;32500;Harry (brązowa kurtka);Harry (brown jacket)
+503;DumbledoreCursed;1000000;Dumbledore (przeklęta ręka);Dumbledore (cursed hand)
+504;LuciusDeathEater;250000;Lucjusz Malfoy (śmierciożerca);Lucius Malfoy (Death Eater)
+506;LunaLovegood;50000;Luna Lovegood;Luna Lovegood
+507;DoloresWizengamot;125000;Dolores Umbridge (Wizengamot);Dolores Umbridge (Wizengamot)
+508;DolohovWorkman;200000;Dołohow (robotnik);Dolohov (workman)
+513;HermionePinkDress;0;Hermiona (różowa sukienka);Hermione (pink dress)
+516;MichaelCornerWinterHogs;50000;Michael Corner (strój zimowy);Michael Corner (winter clothes)
+517;DeanThomasWinterHogs;50000;Dean Thomas (strój zimowy);Dean Thomas (winter clothes)
+519;ArthurWeasleyBrownCardigan;20000;Artur Weasley (brązowy sweter);Arthur Weasley (brown cardigan)
+521;LunaPinkDress;150000;Luna (różowa sukienka);Luna (pink dress)
+523;MariettaWinterHogs;10000;Marietta Edgecombe (strój zimowy);Marietta Edgecombe (winter clothes)
+524;DumbledoreYoung;1000000;Dumbledore (młody);Dumbledore (young)
+525;HoraceSlughorn_Young;10000;Horacy Slughorn (młody);Horace Slughorn (young)
+526;HoraceSlughornPyjamas;10000;Horacy Slughorn (piżama);Horace Slughorn (pyjamas)
+527;LilyPotter_YoungCasual;200000;Lily Potter (młoda);Lily Potter (young)
+528;GINNYWEASLEYDRESS;100000;Ginny Weasley (sukienka);Ginny Weasley (dress)
+529;GINNYWEASLEYPYJAMAS;100000;Ginny Weasley (piżama);Ginny Weasley (pyjamas)
+532;BlaiseBlackShirt;80000;Blaise Zabini (czarna koszula);Blaise Zabini (black shirt)
+534;CormacSuit;55000;Cormac McLaggen (garnitur);Cormac McLaggen (suit)
+535;MuggleOrphan;250000;Mugolski sierota;Muggle Orphan
+536;LunaLovegoodOveralls;50000;Luna (ogrodniczki);Luna (overalls)
+537;MollyWeasleyDress;750000;Molly Weasley (sukienka);Molly Weasley (dress)
+538;HarrySlugTux;0;Harry (przyjęcie u Slughorna);Harry (Slug Club tuxedo)
+541;HermionePinkCardigan;125000;Hermiona (różowy sweter);Hermione (pink cardigan)
+543;LunaYellowDress;150000;Luna (żółta sukienka);Luna (yellow dress)
+545;DudleyMultiColour;120000;Dudley (kolorowa bluza);Dudley (multicoloured top)
+548;BillWeasleyWedding;10000;Bill Weasley (wesele);Bill Weasley (wedding)
+549;FleurBlueJacket;10000;Fleur Delacour (niebieski żakiet);Fleur Delacour (blue jacket)
+550;HermioneRedDress;57500;Hermiona (czerwona sukienka);Hermione (red dress)
+558;MrsFigg;60000;Pani Figg;Mrs Figg
+561;HarryLocket;105000;Harry (medalion);Harry (locket)
+563;FloraCarrowGreenDress;30000;Flora Carrow (zielona sukienka);Flora Carrow (green dress)
+568;MrsCole;40000;Pani Cole;Mrs Cole
+571;HermioneMafaldaClothing;57500;Hermiona (ubranie Mafaldy);Hermione (Mafalda's clothes)
+599;ArthurWeasleySuit;20000;Artur Weasley (garnitur);Arthur Weasley (suit)
+601;HarryXmas;110000;Harry (święta);Harry (Christmas)
+610;ERNIEPRANG;100000;Ernie Prang;Ernie Prang
+621;snape;250000;Severus Snape;Severus Snape
+623;neville;50000;Neville Longbottom;Neville Longbottom
+624;ron;0;Ron Weasley;Ron Weasley
+626;ronquidditch;82500;Ron (quidditch);Ron (Quidditch)
+632;VERNONDURSLEY;50000;Vernon Dursley;Vernon Dursley
+636;tomriddle;2000000;Tom Riddle;Tom Riddle
+637;siriusblack;10000;Syriusz Black;Sirius Black
+638;professorlupin;10000;Profesor Lupin;Professor Lupin
+639;peterpettigrew;1000000;Peter Pettigrew;Peter Pettigrew
+640;ritaskeeter;30000;Rita Skeeter;Rita Skeeter
+643;padmapatil;10000;Padma Patil;Padma Patil
+645;STATIONGUARD;10000;Strażnik stacji;Station Guard
+646;PROFESSORBINNS;50000;Profesor Binns;Professor Binns
+660;PenelopeClearwater;60000;Penelopa Clearwater;Penelope Clearwater
+661;SusanBones;50000;Susan Bones;Susan Bones
+663;NymphadoraTonks;1250000;Nimfadora Tonks;Nymphadora Tonks
+664;PiusThicknesse;30000;Pius Thicknesse;Pius Thicknesse
+666;RegCattermole;60000;Reg Cattermole;Reg Cattermole
+667;RegulusBlack;1000000;Regulus Black;Regulus Black
+669;RufusScrimgeour;900000;Rufus Scrimgeour;Rufus Scrimgeour
+670;SalazarSlytherin;0;Salazar Slytherin;Salazar Slytherin
+671;Scabior;650000;Scabior;Scabior
+675;Xenophilius;30000;Ksenofilius Lovegood;Xenophilius Lovegood
+676;Yaxley;260000;Yaxley;Yaxley
+677;ZachariasSmith;20000;Zachariasz Smith;Zacharias Smith
+680;Ron_Ghoul;0;Ron (ghul);Ron (ghoul)
+682;Waitress;10000;Kelnerka;Waitress
+684;VOLDEMORT;25000000;Lord Voldemort;Lord Voldemort
+686;RONPYJAMAS;25000;Ron (piżama);Ron (pyjamas)
+687;Neville_GreyCardigan;50000;Neville (szary sweter);Neville (grey cardigan)
+688;NEVILLEPYJAMAS;50000;Neville (piżama);Neville (pyjamas)
+689;percyweasleygreensweater;50000;Percy Weasley (zielony sweter);Percy Weasley (green sweater)
+694;SIRIUSBLACKPRISONER;250000;Syriusz Black (więzień);Sirius Black (prisoner)
+695;WalburgaBlack;250000;Walburga Black;Walburga Black
+696;Xenophilius_LunaDisguise;30000;Ksenofilius (przebrany za Lunę);Xenophilius (disguised as Luna)
+697;RONREGCATTERMOLE;75000;Ron (przebrany za Cattermole'a);Ron (disguised as Cattermole)
+703;NymphadoraTonksPinkCoat;125000;Tonks (różowy płaszcz);Tonks (pink coat)
+704;RonWinterHogs;45000;Ron (strój zimowy);Ron (winter clothes)
+706;Snape_Pants;250000;Severus Snape (w gaciach);Severus Snape (underpants)
+709;ThorfinnRowleWorkman;60000;Thorfinn Rowle (robotnik);Thorfinn Rowle (workman)
+710;PETUNIASUMMERDRESS;60000;Petunia Dursley (letnia sukienka);Petunia Dursley (summer dress)
+716;NEVILLEBROWNTANK;50000;Neville (brązowa kamizelka);Neville (brown tank top)
+719;NevilleWinterHogs;50000;Neville (strój zimowy);Neville (winter clothes)
+721;ParvatiPatilWinterHogs;10000;Parvati Patil (strój zimowy);Parvati Patil (winter clothes)
+722;RonRedSweater;62500;Ron (czerwony sweter);Ron (red sweater)
+723;OLLIVANDERTANK;60000;Ollivander (kamizelka);Ollivander (tank top)
+724;SeamusWinterHogs;10000;Seamus Finnigan (strój zimowy);Seamus Finnigan (winter clothes)
+727;RonUnderwear;60000;Ron (bielizna);Ron (underwear)
+728;RonWeasleyWedding;95000;Ron (wesele);Ron (wedding)
+729;Waitress2;30000;Kelnerka 2;Waitress 2
+730;PetuniaGreenCoat;60000;Petunia Dursley (zielony płaszcz);Petunia Dursley (green coat)
+731;SeamusWorn;10000;Seamus Finnigan (znoszone ubranie);Seamus Finnigan (worn clothes)
+734;Snatcher_01;30000;Szmalcownik;Snatcher
+739;RonGreenShirt;60000;Ron (zielona koszula);Ron (green shirt)
+742;NevilleWaiter;250000;Neville (kelner);Neville (waiter)
+743;XenophiliusWedding;30000;Ksenofilius (wesele);Xenophilius (wedding)
+750;PEEVES;0;Irytek;Peeves
+752;Skeleton_Minifig;5000000;Szkielet;Skeleton

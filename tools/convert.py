@@ -6,8 +6,7 @@ Użycie:
 
 Grę rozpoznaje po rozmiarze zapisu. Wynik w --out (domyślnie out/converted):
 HP1Slot<N> i LHP1MetaData albo HP2Slot<N> i LHP2MetaData.
---template to dowolny zapis Steam tej samej gry: daje opcje i liczniki osiągnięć Steam.
-Years 5-7 działa też bez --template i --meta.
+--template to dowolny zapis Steam tej samej gry: daje opcje i liczniki osiągnięć Steam. Jest opcjonalny.
 Układ formatów i dowody: docs/format.md.
 """
 import argparse
@@ -140,13 +139,17 @@ def build_pool(records):
     return pool.ljust(POOL_SIZE, b"\0")
 
 
-def hp2_options(src):
-    """Opcje Steam dla Years 5-7 z opcji GOG. Nowe pola dostają wartości domyślne z kodu gry."""
-    old, new = src[0x4:0x18], bytearray(0x1C)
+def steam_options(game, src):
+    """Opcje Steam z opcji GOG. Nowe pola dostają wartości domyślne."""
+    gog_size, steam_size = (0x18, 0x20) if game is HP1 else (0x14, 0x1C)
+    old, new = src[0x4:0x4 + gog_size], bytearray(steam_size)
     new[:0x10] = old[:0x10]          # przełączniki, głośności, jasność
     new[0] = new[1] = 1              # GOG na PC zawsze wpisuje 0, Steam domyślnie 1
     new[2] |= 0x30                   # dwa przełączniki, których GOG nie ma
-    new[0x14:0x18] = old[0x10:0x14]
+    if game is HP1:
+        new[0x10:0x18] = old[0x10:0x18]
+    else:
+        new[0x14:0x18] = old[0x10:0x14]
     return bytes(new)
 
 
@@ -183,10 +186,10 @@ def convert(game, gog_payload, template_payload=None):
             raise ConvertError("różne wersje struktury zapisu")
         for start, size in game.from_template:
             out[start:start + size] = template[start:start + size]
-    elif game is HP2:
-        out[0x4:0x20] = hp2_options(src)
     else:
-        raise ConvertError(f"{game.title}: potrzebny jest --template z istniejącym zapisem Steam")
+        # Years 1-4: liczniki osiągnięć (0xE098) zostają zerowe.
+        options = steam_options(game, src)
+        out[0x4:0x4 + len(options)] = options
     records = read_records(src[game.gog_pool:game.gog_pool + POOL_SIZE], GOG_RECORD, "zapis GOG")
     out[game.steam_pool:game.steam_pool + POOL_SIZE] = build_pool(records)
     head = game.prefix + percent + struct.pack("<2I", fnv(percent), fnv(out))
@@ -224,8 +227,8 @@ def read_steam(path, when, default=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("gog", type=Path)
-    ap.add_argument("--template", type=Path, help="istniejący zapis Steam tej samej gry (wymagany dla Years 1-4)")
-    ap.add_argument("--meta", type=Path, help="istniejący LHP1MetaData / LHP2MetaData (wymagany dla Years 1-4)")
+    ap.add_argument("--template", type=Path, help="istniejący zapis Steam tej samej gry")
+    ap.add_argument("--meta", type=Path, help="istniejący LHP1MetaData / LHP2MetaData")
     ap.add_argument("--slot", type=int, choices=range(4), default=1, help="numer slotu od 0 (domyślnie 1)")
     ap.add_argument("--out", type=Path, default=Path("out/converted"))
     args = ap.parse_args(argv)
@@ -236,8 +239,6 @@ def main(argv=None):
     game = next((g for g in GAMES if g.gog_payload == len(gog["payload"])), None)
     if gog["kind"] != "gog" or game is None:
         raise ConvertError(f"{args.gog}: to nie jest zapis GOG z Years 1-4 ani Years 5-7")
-    if game is HP1 and not (args.template and args.meta):
-        raise ConvertError("Years 1-4 wymaga --template i --meta")
     if args.meta is None:
         print(f"uwaga: nowy {game.meta_name} opisuje tylko ten slot. "
               "Jeśli gra ma już inne zapisy, podaj jej plik przez --meta")

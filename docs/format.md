@@ -12,7 +12,7 @@ Ten rozdział jest aktualny. Notatki z wcześniejszych prób są w Archiwum na k
 | Payload | 0x5F00C B | 0x5F02C B |
 | Rozmiar struktury | 0x5E130 | 0x5E148 |
 
-Bajt 0x10 nagłówka Steam to flaga zaciemnienia payloadu XOR-em (0 we wszystkich posiadanych plikach). Pod 0x18 leży czas zapisu spakowany w u64:
+Bajt 0x10 nagłówka Steam to flaga zaciemnienia payloadu XOR-em (0 we wszystkich posiadanych plikach). W 7 bajtach wyrównania za nią gra zostawia resztki pamięci, więc nie wolno ich sprawdzać. Pod 0x18 leży czas zapisu spakowany w u64:
 rok, miesiąc (4 bity), dzień (5), godzina (5), minuta (6), sekunda (6), milisekundy (10). Zgadza się z datami w 4 plikach `LHP1MetaData`.
 
 ## Payload (fakty, kod obu exe i wszystkie posiadane zapisy)
@@ -42,6 +42,10 @@ Zgadza się w zapisie GOG i w 4 zapisach Steam.
 | 0x5E0EA | 0x5E102 | nazwa bieżącego poziomu (32 B) i dalsze pola |
 
 Znane pola (Steam S+): 0x1A80 u32 monety, 0x1A8A u16 złote klocki (7 w pliku i 7/200 w grze).
+
+Opcje bez szablonu:
+- Fakt: opcje z `gog-hp1.sav` po tej samej regule co w Years 5-7 (bajty 0 i 1 = 1, bity 4 i 5 bajtu 2 = 1, ostatnie 8 B = 0) dają dokładnie opcje z `steam-HP1Slot0`.
+- Hipoteza: zerowe liczniki osiągnięć (0xE098) są poprawne, jak w nowej grze. Niesprawdzone w grze.
 
 ## Pula stanów poziomów
 Rekordy jeden za drugim, bez wyrównania, w kolejności pierwszych odwiedzin. Koniec: zerowy bajt nazwy.
@@ -92,7 +96,7 @@ Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawd
 | 0x54158 | 0x54160 | druga sekcja, 0x500 B |
 
 - Przesunięcie pól (+8) wynika z inicjalizacji wskaźników: GOG 0x734D20, Steam 0x1403671FD. Steam nie ma tu osobnego bloku liczników osiągnięć.
-- Znane pola (Steam S+): 0x1A78 u32 monety, 0x1A80 u16 postęp (procent = postęp * 100 / suma), 0x1A82 u8 złote klocki.
+- Znane pola (Steam S+): 0x1A78 u64 monety, 0x1A80 u16 postęp (procent = postęp * 100 / 699), 0x1A82 u8 złote klocki.
 - Nagłówek rekordu puli w Steam ma 0x38 B, a wskaźnik gra ustawia sama (0x1405FFAD0).
 - Druga sekcja: u32 0, u32 wersja 1, u32 liczba wpisów, wpisy (hash nazwy, u32 rozmiar, dane), znacznik 0x075BCD15. Hash nazwy: FNV-1, start 0x811C9DC5, wielkie litery.
   - GOG zapisuje `PlayerActivateManager` (0x34 B) i `LastLevelAndDoor` (0x88 B). Steam czyta oba w tym samym układzie (0x140066690).
@@ -102,6 +106,7 @@ Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawd
   - Źródło: lista postaci w `GAME.DAT` i tablica kolekcji w pamięci gry ze Steama. Numer i cena zgadzają się dla 201 z 203 sprawdzonych postaci przy przesunięciu +1 (przy innych najwyżej 30). W zapisie GOG wszystkie 13 żetonów wskazuje wtedy postacie do kupienia.
   - Dodatkowa pozycja leży między 196 a 273, gdzie nie ma postaci do odblokowania. Hagrid (115), Kieł (123) i Hagrid weselny (181) mają w obu grach ten sam numer.
   - Gra przy wczytaniu odblokowuje postacie bez ceny i bez warunku (0x1403580D0). W Steam należy do nich 10 postaci z DLC: 314, 315, 407, 427, 453, 513, 538, 670, 680, 750.
+  - Do postępu liczy się 200 postaci, po 1 punkcie: dokładnie te, które mają cenę w sklepie (pozycja kolekcji +4 cena, +9 bit 2). Pełna lista 223 postaci: `tools/characters_5_7.csv`.
 - Obszary gry mają tę samą kolejność w obu grach: rekordy 20 B od S+0x13D0 pasują do listy obszarów z pamięci gry ze Steama.
 - Opcje: bajty 0-9 i float pod +0xC są wspólne, dword GOG +0x10 to Steam +0x14. Wartości domyślne Steam (0x140364D40): bajty 0 i 1 = 1, bity 4 i 5 bajtu 2 = 1, dword +0x18 = 0.
 - Pliki: `HP2Slot%d` i `LHP2MetaData` w `%APPDATA%\LegoHarry5-7`.
@@ -112,8 +117,13 @@ Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawd
 - Fakt: lista zapisów pokazała Miejsce 1 z postępem 7,6%, a gra je wczytała (potwierdził użytkownik). W pamięci gry: 506 760 monet, 24 złote klocki, 30 poziomów, brak flagi błędu.
 - Fakt: o 19:11:16 gra sama zapisała slot (kopia: `saves/steam-HP2Slot0-after-game-save-1911`). CRC32 i oba hashe poprawne, 30 poziomów zachowanych z tymi samymi rozmiarami, opcje bez zmian. Zmieniła się treść rekordów `5Hogwarts` (2 B) i `Grounds_TECH` (80 B), a gra dopisała pusty wpis `Achievements`.
 - Fakt: ten pierwszy test użył konwersji **bez zmiany numerów postaci**, czyli błędnej: żetony wskazywały sąsiednie postacie. Gra odblokowała 14 pozycji: 10 postaci z DLC oraz ponownie Hermionę, Rona, Custom 06 i Custom 10.
-- Fakt: postęp wzrósł wtedy z 53 do 57. Po poprawce nie rośnie, więc były to 4 ponowne odblokowania.
+- Fakt: postęp wzrósł wtedy z 53 do 57. Przez stare numery gra widziała jako kupione 4 płatne postacie: Dumbledore'a (327), Draco (364), Hannah Abbot (402) i Neville'a (623). Po poprawce postęp nie rośnie. Wniosek: gra przelicza postęp przy wczytaniu.
+- Fakt: nowa gra rozpoczęta w wersji Steam ma od startu te same 23 odblokowane postacie co poprawiona konwersja.
 - Fakt: poprawiona konwersja (Miejsce 2) wczytana i zapisana przez grę o 19:33:15 (kopia: `saves/steam-HP2Slot1-after-game-save-1933`). Postęp 53, monety i klocki bez zmian, żadna postać ani żeton nie zniknęły, doszło dokładnie 10 postaci z DLC.
+- Fakt: zapis zmieniony programem (100 000 monet, Zgredek 279, Draco 364) gra wczytała i zapisała o 20:05:58 bez zmiany tych wartości (kopia: `saves/edit-test/HP2Slot0-after-game-save-2005`). Postęp liczony po 1 punkcie za postać zgadza się z grą.
+- Fakt: po wczytaniu zapisu z odblokowanymi wszystkimi 223 postaciami gra od razu przyznała osiągnięcia za zestawy postaci (czarownice, piżamy, źli czarodzieje, postacie ze zwierzętami i inne). Postęp policzyła na 36,19% (53 + 200 punktów), tak jak program.
+- Fakt: monety ustawione programem (1 000 000) dało się normalnie wydać w grze, która zapisała potem poprawny plik z 20 120 monetami.
+- Fakt: w trakcie poziomu ekran pokazuje osobny licznik monet (1 160), a suma w strukturze nadal wynosi 100 000.
 - Niesprawdzone: własne postacie złożone z części (zapis testowy ich nie ma, a części mogą być zapisane jako numery postaci).
 - Niesprawdzone: wejście do każdego z 30 poziomów.
 
