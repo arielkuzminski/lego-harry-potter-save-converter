@@ -163,6 +163,7 @@ python tools/edit.py kopia/HP2Slot0 --coins 1000000 --unlock DRACOMALFOY Dobby -
 ---
 
 <div align="center">
-<sub>Nieoficjalny projekt fanowski, niezwiązany z LEGO Group, Warner Bros. Games ani TT Games.<br>
+<sub>Kod na <a href="LICENSE">licencji MIT</a>.<br>
+Nieoficjalny projekt fanowski, niezwiązany z LEGO Group, Warner Bros. Games ani TT Games.<br>
 LEGO i Harry Potter to znaki towarowe swoich właścicieli. Repozytorium nie zawiera plików gry.</sub>
 </div>
