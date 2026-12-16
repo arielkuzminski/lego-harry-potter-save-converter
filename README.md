@@ -1,9 +1,9 @@
-# lego-save-converter
+# lego-harry-potter-save-converter
 
 Konwersja zapisu z LEGO Harry Potter: Years 1-4 (GOG, 2010) do LEGO Harry Potter Collection (Steam).
 
 **Stan:** działa. Gra ze Steama wczytała skonwertowany zapis (31,5%, 1 535 470 monet) 16.12.2026.
-Years 5-7 nie są obsługiwane.
+Tylko Years 1-4 i tylko w kierunku GOG -> Steam. Years 5-7 i inne gry LEGO nie są obsługiwane.
 
 ## Użycie
     python tools/convert.py saves/gog-hp1.sav --template saves/steam-HP1Slot0 --meta saves/steam-LHP1MetaData --slot 1
