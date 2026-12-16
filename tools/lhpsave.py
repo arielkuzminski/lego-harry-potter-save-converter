@@ -1,4 +1,4 @@
-"""Odczyt i składanie kontenerów zapisu LEGO Harry Potter 1-4 (GOG i Steam Collection).
+"""Odczyt i składanie kontenerów zapisu LEGO Harry Potter 1-4 i 5-7 (GOG i Steam Collection).
 
 Użycie: python tools/lhpsave.py PLIK [PLIK...]
 """
@@ -18,13 +18,22 @@ def read_old(data):
 
 
 def read_new(data):
-    """Zapis z Collection: wersja, CRC32 payloadu, rozmiar x2, 16 nieznanych bajtów."""
+    """Zapis z Collection: wersja, CRC32 payloadu, rozmiar x2, 16 B opisanych w new_unknown."""
     version, crc, size_a, size_b = struct.unpack_from("<4I", data)
     payload = data[NEW_HEADER:]
     if size_a != len(payload) or size_b != len(payload):
         raise ValueError("rozmiar w nagłówku nie zgadza się z plikiem")
     return {"kind": "steam", "version": version, "unknown": data[0x10:NEW_HEADER],
             "crc": crc, "crc_ok": zlib.crc32(payload) == crc, "payload": payload}
+
+
+def new_unknown(when):
+    """Pole 0x10..0x1F: flaga zaciemnienia (0 = brak), wyrównanie, spakowana data i czas."""
+    stamp = 0
+    for value, bits in ((when.year, 0), (when.month, 4), (when.day, 5), (when.hour, 5),
+                        (when.minute, 6), (when.second, 6), (when.microsecond // 1000, 10)):
+        stamp = stamp << bits | value
+    return struct.pack("<2Q", 0, stamp)
 
 
 def build_new(payload, unknown, version=1):

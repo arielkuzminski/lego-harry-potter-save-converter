@@ -21,12 +21,12 @@ def payload(path):
     return lhpsave.read(Path(path).read_bytes())["payload"]
 
 
-def gog_records(data):
-    return c.read_records(data[c.HEADER + c.GOG_POOL:][:c.POOL_SIZE], c.GOG_RECORD, "gog")
+def gog_records(data, game=c.HP1):
+    return c.read_records(data[game.header + game.gog_pool:][:c.POOL_SIZE], c.GOG_RECORD, "gog")
 
 
-def steam_records(data):
-    return c.read_records(data[c.HEADER + c.STEAM_POOL:][:c.POOL_SIZE], c.STEAM_RECORD, "steam")
+def steam_records(data, game=c.HP1):
+    return c.read_records(data[game.header + game.steam_pool:][:c.POOL_SIZE], c.STEAM_RECORD, "steam")
 
 
 @unittest.skipUnless((SAVES / "gog-hp1.sav").exists() and STEAM, "brak prywatnych zapisów w saves/")
@@ -35,13 +35,13 @@ class ConvertTest(unittest.TestCase):
     def setUpClass(cls):
         cls.gog = payload(SAVES / "gog-hp1.sav")
         cls.template = payload(STEAM[0])
-        cls.out = c.convert(cls.gog, cls.template)
+        cls.out = c.convert(c.HP1, cls.gog, cls.template)
 
     def test_hashes_match_every_save_written_by_the_games(self):
-        c.split(self.gog, c.GOG_STRUCT, c.GOG_PAYLOAD, "gog")
+        c.split(c.HP1, self.gog, "gog")
         for path in STEAM:
             with self.subTest(path.name):
-                c.split(payload(path), c.STEAM_STRUCT, c.STEAM_PAYLOAD, "steam")
+                c.split(c.HP1, payload(path), "steam")
 
     def test_level_records_have_same_size_in_both_games(self):
         gog = {name: data for name, _, data in gog_records(self.gog)}
@@ -54,32 +54,21 @@ class ConvertTest(unittest.TestCase):
         self.assertTrue(shared)
 
     def test_output_is_valid_and_keeps_all_levels(self):
-        percent, _ = c.split(self.out, c.STEAM_STRUCT, c.STEAM_PAYLOAD, "wynik")
+        percent, _ = c.split(c.HP1, self.out, "steam")
         self.assertEqual(percent, self.gog[:4])
         self.assertEqual(steam_records(self.out), gog_records(self.gog))
-
-    def test_field_map_covers_both_structures_exactly_once(self):
-        pool = (c.GOG_POOL, c.STEAM_POOL, c.POOL_SIZE)
-        gog = [(g, n) for g, _, n in c.COPY + [pool]] + [(0x4, 0x18)]  # opcji GOG nie przenosimy
-        steam = [(s, n) for _, s, n in c.COPY + [pool]] + c.FROM_TEMPLATE
-        for regions, size in ((gog, c.GOG_STRUCT), (steam, c.STEAM_STRUCT)):
-            end = 0
-            for start, length in sorted(regions):
-                self.assertEqual(start, end)
-                end = start + length
-            self.assertEqual(end, size)
 
     def test_corrupted_input_is_rejected(self):
         bad = bytearray(self.gog)
         bad[0x2000] ^= 1
         with self.assertRaises(c.ConvertError):
-            c.convert(bytes(bad), self.template)
+            c.convert(c.HP1, bytes(bad), self.template)
 
     def test_meta_counter_matches_game_written_files(self):
         for path in STEAM:
             meta = payload(str(path).replace("HP1Slot0", "LHP1MetaData"))
             self.assertEqual(struct.unpack_from("<I", meta, 4)[0],
-                             struct.unpack_from("<H", payload(path), c.HEADER + 0x1A8A)[0])
+                             struct.unpack_from("<H", payload(path), c.HP1.header + c.HP1.bricks)[0])
 
     def run_cli(self, out):
         with contextlib.redirect_stdout(io.StringIO()):
@@ -104,6 +93,63 @@ class ConvertTest(unittest.TestCase):
             with self.assertRaises(c.ConvertError):
                 self.run_cli(target)
             self.assertFalse(target.exists())
+
+
+class LayoutTest(unittest.TestCase):
+    def test_field_map_covers_both_structures_exactly_once(self):
+        for game, gog_options in ((c.HP1, 0x18), (c.HP2, 0x14)):
+            pool = (game.gog_pool, game.steam_pool, c.POOL_SIZE)
+            gog = [(g, n) for g, _, n in (*game.copy, pool)] + [(0x4, gog_options)]
+            steam = [(s, n) for _, s, n in (*game.copy, pool)] + list(game.from_template)
+            for regions, size in ((gog, game.gog_struct), (steam, game.steam_struct)):
+                with self.subTest(game.title, size=size):
+                    end = 0
+                    for start, length in sorted(regions):
+                        self.assertEqual(start, end)
+                        end = start + length
+                    self.assertEqual(end, size)
+
+
+@unittest.skipUnless((SAVES / "gog-hp2.sav").exists(), "brak prywatnych zapisów w saves/")
+class Years57Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.gog = payload(SAVES / "gog-hp2.sav")
+        cls.out = c.convert(c.HP2, cls.gog)
+
+    def test_output_is_valid_and_keeps_all_levels(self):
+        percent, body = c.split(c.HP2, self.out, "steam")
+        self.assertEqual(percent, self.gog[4:8])
+        records = steam_records(self.out, c.HP2)
+        self.assertTrue(records)
+        self.assertEqual(records, gog_records(self.gog, c.HP2))
+
+    def test_second_section_is_moved_unchanged(self):
+        body = c.split(c.HP2, self.out, "steam")[1]
+        section = body[0x54160:]
+        self.assertEqual(section, c.split(c.HP2, self.gog, "gog")[1][0x54158:])
+        # Tak czyta ją gra: 0, wersja 1, liczba wpisów, wpisy (hash nazwy, rozmiar, dane), znacznik.
+        zero, version, count = struct.unpack_from("<3I", section)
+        self.assertEqual((zero, version), (0, 1))
+        pos = 12
+        for _ in range(count):
+            pos += 8 + struct.unpack_from("<I", section, pos + 4)[0]
+        self.assertEqual(struct.unpack_from("<I", section, pos)[0], 0x075BCD15)
+
+    def test_options_match_defaults_of_the_steam_game(self):
+        # Ten zapis GOG ma opcje domyślne, więc wynik ma być równy domyślnym opcjom Steam.
+        expected = bytes([1, 1, 0x32, 1, 7, 7, 10, 1]) + bytes(4) + struct.pack("<f", 10) + bytes(12)
+        self.assertEqual(self.out[c.HP2.header + 4:][:0x1C], expected)
+
+    def test_cli_works_without_template(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            c.main([str(SAVES / "gog-hp2.sav"), "--slot", "0", "--out", tmp])
+            save = lhpsave.read((Path(tmp) / "HP2Slot0").read_bytes())
+            meta = lhpsave.read((Path(tmp) / "LHP2MetaData").read_bytes())
+        self.assertTrue(save["crc_ok"] and meta["crc_ok"])
+        self.assertEqual(save["payload"], self.out)
+        self.assertEqual(meta["payload"][:4], self.gog[4:8])
+        self.assertFalse(any(meta["payload"][24:]))
 
 
 if __name__ == "__main__":

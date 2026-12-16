@@ -1,14 +1,19 @@
 # Format zapisów
 
+Najpierw Years 1-4, potem różnice w [Years 5-7](#years-5-7).
+
 Wszystkie liczby little-endian. "Payload" to dane po nagłówku kontenera. Offsety "S+" liczone są od początku struktury, czyli payload + 0x0C.
 Ten rozdział jest aktualny. Notatki z wcześniejszych prób są w Archiwum na końcu i zawierają błędne wnioski.
 
 ## Kontener
 | | GOG (2010) | Steam Collection |
 |---|---|---|
-| Nagłówek | `HMGR`, wersja 1, rozmiar nagłówka `0x2028` | wersja 1, CRC32 payloadu, rozmiar x2, 16 B nieznanych; razem `0x20` |
+| Nagłówek | `HMGR`, wersja 1, rozmiar nagłówka `0x2028` | wersja 1, CRC32 payloadu, rozmiar x2, 8 B flagi i wyrównania, 8 B daty; razem `0x20` |
 | Payload | 0x5F00C B | 0x5F02C B |
 | Rozmiar struktury | 0x5E130 | 0x5E148 |
+
+Bajt 0x10 nagłówka Steam to flaga zaciemnienia payloadu XOR-em (0 we wszystkich posiadanych plikach). Pod 0x18 leży czas zapisu spakowany w u64:
+rok, miesiąc (4 bity), dzień (5), godzina (5), minuta (6), sekunda (6), milisekundy (10). Zgadza się z datami w 4 plikach `LHP1MetaData`.
 
 ## Payload (fakty, kod obu exe i wszystkie posiadane zapisy)
 | Offset | Znaczenie |
@@ -62,6 +67,46 @@ Payload 96 B: 4 sloty po 24 B: float procent, u32 złote klocki, u16 rok, miesi�
 - Fakt: o 18:55:37 gra sama zapisała Miejsce 2 (kopia: `saves/steam-HP1Slot1-after-game-save-1855`). CRC32 i oba hashe poprawne, 39 poziomów zachowanych. Zmieniły się tylko 2 B pod S+0x1A98 i rekord `Leaky_Cauldron`.
 - Niesprawdzone: wejście do każdego z 39 poziomów.
 - `tools/explore/peek.py` pokazuje, który zapis jest w pamięci gry (tylko odczyt).
+
+# Years 5-7
+Offsety "S+" w tej części to payload + **0x10**. Steam: `Years 5-7\harry2.exe`, GOG: `harry2.exe`. Kontener, hash, rekordy puli i układ metadanych są takie jak w Years 1-4.
+
+## Fakty (kod obu exe i `gog-hp2.sav`)
+| Payload | Znaczenie |
+|---|---|
+| 0x00 | u32 = 1 |
+| 0x04 | float, procent ukończenia |
+| 0x08 | hash 4 bajtów tego floata |
+| 0x0C | hash danych od 0x10 (GOG 0x54658 B, Steam 0x54660 B) |
+| 0x10 | struktura, za nią druga sekcja |
+
+Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawdza w 0x140678A40.
+
+| GOG S+ | Steam S+ | Zawartość |
+|---|---|---|
+| 0x0000 | 0x0000 | wersja, w GOG `00 05 00 00` |
+| 0x0004-0x0017 | 0x0004-0x001F | opcje; Steam ma o 8 B więcej |
+| 0x0018-0x4153 | 0x0020-0x415B | postęp, postacie, bitfieldy |
+| 0x4154 | 0x415C | pula stanów poziomów, 0x50000 B |
+| 0x54154 | 0x5415C | ostatnie 4 B struktury |
+| 0x54158 | 0x54160 | druga sekcja, 0x500 B |
+
+- Przesunięcie pól (+8) wynika z inicjalizacji wskaźników: GOG 0x734D20, Steam 0x1403671FD. Steam nie ma tu osobnego bloku liczników osiągnięć.
+- Znane pola (Steam S+): 0x1A78 u32 monety, 0x1A80 u16 postęp (procent = postęp * 100 / suma), 0x1A82 u8 złote klocki.
+- Nagłówek rekordu puli w Steam ma 0x38 B, a wskaźnik gra ustawia sama (0x1405FFAD0).
+- Druga sekcja: u32 0, u32 wersja 1, u32 liczba wpisów, wpisy (hash nazwy, u32 rozmiar, dane), znacznik 0x075BCD15. Hash nazwy: FNV-1, start 0x811C9DC5, wielkie litery.
+  - GOG zapisuje `PlayerActivateManager` (0x34 B) i `LastLevelAndDoor` (0x88 B). Steam czyta oba w tym samym układzie (0x140066690).
+  - Steam dopisuje jeszcze `Achievements`. Czyta tyle wpisów, ile podano, więc brak tego wpisu nie przeszkadza w odczycie.
+- Opcje: bajty 0-9 i float pod +0xC są wspólne, dword GOG +0x10 to Steam +0x14. Wartości domyślne Steam (0x140364D40): bajty 0 i 1 = 1, bity 4 i 5 bajtu 2 = 1, dword +0x18 = 0.
+- Pliki: `HP2Slot%d` i `LHP2MetaData` w `%APPDATA%\LegoHarry5-7`.
+
+## Hipotezy (brak zapisu Years 5-7 ze Steama do porównania)
+- Payload Steam ma 0x54690 B: pojemność 0x54660 + nagłówek 0x10 + 0x20. Ten sam wzór daje w Years 1-4 dokładnie 0x5F02C.
+- Dane poziomów mają ten sam układ w obu grach, tak jak w Years 1-4.
+- Wersja struktury w Steam to też `00 05 00 00`, a licznik w `LHP2MetaData` to złote klocki, tak jak w Years 1-4.
+- Brak wpisu `Achievements` zostawia liczniki osiągnięć z pamięci gry, czyli zerowe po świeżym starcie.
+
+Test w grze: jeszcze niewykonany.
 
 ---
 
