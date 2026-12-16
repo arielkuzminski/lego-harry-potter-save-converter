@@ -66,7 +66,7 @@ Payload 96 B: 4 sloty po 24 B: float procent, u32 złote klocki, u16 rok, miesi�
 - Fakt: gra wczytała Miejsce 2 (potwierdził użytkownik). W pamięci gry: 1 535 470 monet, 64 złote klocki, 39 poziomów, brak flagi błędu sumy.
 - Fakt: o 18:55:37 gra sama zapisała Miejsce 2 (kopia: `saves/steam-HP1Slot1-after-game-save-1855`). CRC32 i oba hashe poprawne, 39 poziomów zachowanych. Zmieniły się tylko 2 B pod S+0x1A98 i rekord `Leaky_Cauldron`.
 - Niesprawdzone: wejście do każdego z 39 poziomów.
-- `tools/explore/peek.py` pokazuje, który zapis jest w pamięci gry (tylko odczyt).
+- `tools/explore/peek.py [1|2]` pokazuje, który zapis jest w pamięci gry (tylko odczyt).
 
 # Years 5-7
 Offsety "S+" w tej części to payload + **0x10**. Steam: `Years 5-7\harry2.exe`, GOG: `harry2.exe`. Kontener, hash, rekordy puli i układ metadanych są takie jak w Years 1-4.
@@ -100,13 +100,14 @@ Oba hashe zgadzają się w `gog-hp2.sav`. Steam liczy je w 0x1406AA5D0, a sprawd
 - Opcje: bajty 0-9 i float pod +0xC są wspólne, dword GOG +0x10 to Steam +0x14. Wartości domyślne Steam (0x140364D40): bajty 0 i 1 = 1, bity 4 i 5 bajtu 2 = 1, dword +0x18 = 0.
 - Pliki: `HP2Slot%d` i `LHP2MetaData` w `%APPDATA%\LegoHarry5-7`.
 
-## Hipotezy (brak zapisu Years 5-7 ze Steama do porównania)
-- Payload Steam ma 0x54690 B: pojemność 0x54660 + nagłówek 0x10 + 0x20. Ten sam wzór daje w Years 1-4 dokładnie 0x5F02C.
-- Dane poziomów mają ten sam układ w obu grach, tak jak w Years 1-4.
-- Wersja struktury w Steam to też `00 05 00 00`, a licznik w `LHP2MetaData` to złote klocki, tak jak w Years 1-4.
-- Brak wpisu `Achievements` zostawia liczniki osiągnięć z pamięci gry, czyli zerowe po świeżym starcie.
+- Payload Steam ma 0x54690 B, wersja struktury to `00 05 00 00`, a licznik w `LHP2MetaData` to 0 (nie liczba klocków, jak w Years 1-4). Źródło: zapis wykonany przez grę.
 
-Test w grze: jeszcze niewykonany.
+## Test w grze, 16.12.2026
+- Fakt: lista zapisów pokazała Miejsce 1 z postępem 7,6%, a gra je wczytała (potwierdził użytkownik). W pamięci gry: 506 760 monet, 24 złote klocki, 30 poziomów, brak flagi błędu.
+- Fakt: o 19:11:16 gra sama zapisała slot (kopia: `saves/steam-HP2Slot0-after-game-save-1911`). CRC32 i oba hashe poprawne, 30 poziomów zachowanych z tymi samymi rozmiarami, opcje bez zmian. Zmieniła się treść rekordów `5Hogwarts` (2 B) i `Grounds_TECH` (80 B), a gra dopisała pusty wpis `Achievements`.
+- Fakt: postęp wzrósł z 53 do 57. W obszarze 0x377C-0x3B73 przybyło 14 pozycji (bit w tablicy od 0x37A3 i bajt w tablicy od 0x392A), żadna nie zniknęła.
+- Hipoteza: te 14 pozycji to zawartość, którą Collection odblokowuje sama, albo efekt gry po wczytaniu.
+- Niesprawdzone: wejście do każdego z 30 poziomów.
 
 ---
 

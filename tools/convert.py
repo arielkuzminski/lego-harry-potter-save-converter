@@ -39,8 +39,8 @@ class Game:
     steam_pool: int
     copy: tuple          # (początek GOG, początek Steam, długość)
     from_template: tuple  # (początek Steam, długość): pola inne niż w GOG
-    coins: int           # offsety Steam
-    bricks: int
+    coins: int           # offset Steam
+    meta_counter: int | None  # offset Steam licznika w metadanych (złote klocki); None = gra wpisuje 0
     prefix: bytes = b""  # początek nagłówka przed floatem
 
 
@@ -58,7 +58,7 @@ HP1 = Game(
         (0x0004, 0x20),   # opcje (Steam ma o 8 B więcej)
         (0xE098, 0x10),   # liczniki osiągnięć Steam
     ),
-    coins=0x1A80, bricks=0x1A8A,
+    coins=0x1A80, meta_counter=0x1A8A,
 )
 HP2 = Game(
     title="Years 5-7", slot_name="HP2Slot", meta_name="LHP2MetaData", header=0x10,
@@ -70,7 +70,7 @@ HP2 = Game(
         (0x54154, 0x5415C, 0x54658 - 0x54154),    # koniec struktury i druga sekcja (ostatnie drzwi)
     ),
     from_template=((0x0004, 0x1C),),              # opcje (Steam ma o 8 B więcej)
-    coins=0x1A78, bricks=0x1A82, prefix=struct.pack("<I", 1),
+    coins=0x1A78, meta_counter=None, prefix=struct.pack("<I", 1),
 )
 GAMES = (HP1, HP2)
 
@@ -168,7 +168,7 @@ def update_meta(game, meta_payload, slot, save_payload, when):
     if len(meta_payload) != META_SIZE:
         raise ConvertError(f"metadane mają {len(meta_payload)} B zamiast {META_SIZE} B")
     percent = struct.unpack_from("<f", save_payload, game.header - 12)[0]
-    counter = save_payload[game.header + game.bricks]
+    counter = 0 if game.meta_counter is None else save_payload[game.header + game.meta_counter]
     entry = META_ENTRY.pack(percent, counter, when.year, when.month, when.day,
                             when.hour, when.minute, when.second, when.microsecond)
     out = bytearray(meta_payload)

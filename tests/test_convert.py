@@ -68,7 +68,7 @@ class ConvertTest(unittest.TestCase):
         for path in STEAM:
             meta = payload(str(path).replace("HP1Slot0", "LHP1MetaData"))
             self.assertEqual(struct.unpack_from("<I", meta, 4)[0],
-                             struct.unpack_from("<H", payload(path), c.HP1.header + c.HP1.bricks)[0])
+                             struct.unpack_from("<H", payload(path), c.HP1.header + c.HP1.meta_counter)[0])
 
     def run_cli(self, out):
         with contextlib.redirect_stdout(io.StringIO()):
@@ -140,6 +140,23 @@ class Years57Test(unittest.TestCase):
         # Ten zapis GOG ma opcje domyślne, więc wynik ma być równy domyślnym opcjom Steam.
         expected = bytes([1, 1, 0x32, 1, 7, 7, 10, 1]) + bytes(4) + struct.pack("<f", 10) + bytes(12)
         self.assertEqual(self.out[c.HP2.header + 4:][:0x1C], expected)
+
+    def test_layout_matches_saves_written_by_the_steam_game(self):
+        paths = sorted(SAVES.glob("steam-HP2Slot0*"))
+        if not paths:
+            self.skipTest("brak zapisu Years 5-7 ze Steama")
+        ours = c.split(c.HP2, self.out, "steam")[1]
+        sizes = {name: len(data) for name, _, data in steam_records(self.out, c.HP2)}
+        for path in paths:
+            with self.subTest(path.name):
+                data = payload(path)
+                body = c.split(c.HP2, data, "steam")[1]
+                self.assertEqual(body[:0x20], ours[:0x20])  # wersja i opcje
+                for name, _, record in steam_records(data, c.HP2):
+                    self.assertEqual(len(record), sizes.get(name, len(record)), name)
+                meta = payload(str(path).replace("HP2Slot0", "LHP2MetaData"))
+                self.assertEqual(meta[:4], data[4:8])
+                self.assertEqual(meta[4:8], bytes(4))
 
     def test_cli_works_without_template(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
