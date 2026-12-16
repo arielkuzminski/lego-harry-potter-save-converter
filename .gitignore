@@ -1,0 +1,8 @@
+# Prywatne zapisy i wyniki konwersji
+saves/*
+out/*
+!saves/.gitkeep
+!out/.gitkeep
+__pycache__/
+*.pyc
+ext/
